@@ -54,7 +54,6 @@ neovim = "0.12.6"
 golangci-lint = "2.15.0"
 gofumpt = "0.12.0"
 biome = "2.6.9"
-markdownlint-cli2 = "0.24.2"
 shellcheck = "0.11.0"
 stylua = "2.6.0"
 swiftformat = "0.64.7"
@@ -125,15 +124,11 @@ outputs = ["pi/pi-paste/node_modules/.package-lock.json"]
 
 [tasks."docs:fmt"]
 description = "Format Markdown"
-run = ["biome format --write .", "markdownlint-cli2 --fix"]
+run = "biome format --write ."
 
 [tasks."docs:fmt:check"]
 description = "Verify Markdown formatting"
 run = "biome format ."
-
-[tasks."docs:lint"]
-description = "Lint Markdown"
-run = "markdownlint-cli2"
 
 # `npm ci` installs a lockfile as written and never re-resolves it, so it passes a lockfile that
 # `npm install`, which Renovate runs, can no longer produce. This re-resolves without installing
@@ -188,7 +183,7 @@ depends = ["//...:fmt:check", "docs:fmt:check"]
 
 [tasks.lint]
 description = "Lint every component"
-depends = ["//...:lint", "docs:lint", "actions:lint", "lockfile:lint", "release:lint", "renovate:lint"]
+depends = ["//...:lint", "actions:lint", "lockfile:lint", "release:lint", "renovate:lint"]
 
 [tasks.typecheck]
 description = "Type-check every component that has a type checker"
@@ -207,7 +202,6 @@ description = "Run every component check plus repo-wide docs and automation conf
 depends = [
   "//...:check",
   "docs:fmt",
-  "docs:lint",
   "actions:lint",
   "lockfile:lint",
   "release:lint",

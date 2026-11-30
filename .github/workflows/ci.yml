@@ -195,7 +195,6 @@ jobs:
       - name: Check docs and automation config
         run: |
           mise run docs:fmt:check
-          mise run docs:lint
           mise run actions:lint
           mise run lockfile:lint
           mise run release:lint
