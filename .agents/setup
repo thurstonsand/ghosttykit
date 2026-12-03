@@ -30,6 +30,7 @@ install_system_packages() {
 
 install_mise() {
   if command -v mise >/dev/null 2>&1; then
+    MISE_SELF_UPDATE_MINIMUM_RELEASE_AGE=3d mise self-update --yes
     return
   fi
 
