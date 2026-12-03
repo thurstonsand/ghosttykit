@@ -38,7 +38,7 @@ busted_luacats_rev = "5ed85d0e016a5eb5eca097aa52905eedf1b180f1"
 luassert_luacats_rev = "d3528bb679302cbfdedefabb37064515ab95f7b9"
 
 [tools]
-jactionlint = "2.6.0"
+jactionlint = "2.7.0"
 go = "1.27.4"
 # Global rather than scoped to `bootstrap`, even though that is its only caller:
 # `hk install --mise` writes a pre-commit hook that invokes hk through a mise shim,
