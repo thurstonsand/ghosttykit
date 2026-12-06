@@ -43,18 +43,18 @@ go = "1.27.4"
 # Global rather than scoped to `bootstrap`, even though that is its only caller:
 # `hk install --mise` writes a pre-commit hook that invokes hk through a mise shim,
 # and a shim needs a version resolvable from anywhere in the repo.
-hk = "2.14.0"
+hk = "2.15.0"
 lua-language-server = "3.19.2"
 # Neovim embeds LuaJIT, so the SDK, the plugin, and their rocks trees are all Lua 5.1. LuaJIT itself
 # publishes no git tags, which leaves its mise plugin unable to list versions, so install the 5.1
 # interpreter instead.
 lua = { version = "5.1.5", install_env = { ASDF_LUA_LUAROCKS_VERSION = "3.13.0" } }
 node = "26.13.1"
-neovim = "0.12.6"
+neovim = "0.12.7"
 golangci-lint = "2.15.0"
 gofumpt = "0.12.0"
 biome = "2.6.9"
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
 stylua = "2.6.0"
 swiftformat = "0.64.7"
 
