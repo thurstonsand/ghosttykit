@@ -42,3 +42,5 @@ mise run deps:nvim  # Neovim plugin rock dependencies
 mise run deps:ts    # TypeScript SDK dependencies
 mise run deps:pi    # Pi paste dependencies
 ```
+
+A push to `main` runs CI and normally publishes nightlies. Include `[skip publish]` in the head commit's message to run CI without publishing. Version tags still publish regardless of the marker.
