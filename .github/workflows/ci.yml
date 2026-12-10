@@ -158,8 +158,11 @@ jobs:
       - name: Install TypeScript and Pi dependencies
         run: mise run deps:pi
 
+      # Both checks use sdk/ts/node_modules. Concurrent npm ci runs can delete each other's tools.
       - parallel:
           - name: Check TypeScript SDK
+            env:
+              MISE_TASK_SKIP_DEPENDS: "true"
             run: |
               mise run //sdk/ts:fmt:check
               mise run //sdk/ts:lint
@@ -167,11 +170,12 @@ jobs:
               mise run //sdk/ts:test
 
           - name: Check Pi paste
+            env:
+              MISE_TASK_SKIP_DEPENDS: "true"
             run: |
               mise run //pi/pi-paste:fmt:check
               mise run //pi/pi-paste:lint
               mise run //pi/pi-paste:typecheck
-              mise run //pi/pi-paste:build
 
   docs-actions:
     name: Docs / Actions
