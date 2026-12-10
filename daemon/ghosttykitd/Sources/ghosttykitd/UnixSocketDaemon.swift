@@ -261,8 +261,7 @@ enum RequestReader {
             throw DecodingError.dataCorrupted(
                 .init(
                     codingPath: [],
-                    debugDescription:
-                    "request frame exceeds maximum size of \(maxFrameBytes) bytes"
+                    debugDescription: "request frame exceeds maximum size of \(maxFrameBytes) bytes"
                 )
             )
         }
