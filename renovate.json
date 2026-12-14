@@ -111,6 +111,21 @@
       "rangeStrategy": "update-lockfile"
     },
     {
+      "description": "Keep the npm age exemptions for harnesses and first-party packages in sync with each package's .npmrc.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": [
+        "@anthropic-ai/claude-code*",
+        "@anthropic-ai/claude-agent-sdk*",
+        "@openai/codex*",
+        "@thurstonsand/**",
+        "pi-sessions",
+        "doppelclaude",
+        "http-doppelclaude",
+        "pi-doppelclaude"
+      ],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "Pi's docs/packages.md has a package declare the packages Pi provides as peerDependencies at \"*\", so it loads in whichever Pi hosts it. Renovate leaves those peers alone; the devDependencies carry the Pi the package is built against.",
       "matchPackageNames": ["@earendil-works/**", "typebox"],
       "matchDepTypes": ["peerDependencies"],
