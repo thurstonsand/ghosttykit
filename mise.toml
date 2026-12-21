@@ -38,12 +38,14 @@ busted_luacats_rev = "5ed85d0e016a5eb5eca097aa52905eedf1b180f1"
 luassert_luacats_rev = "d3528bb679302cbfdedefabb37064515ab95f7b9"
 
 [tools]
-jactionlint = "v2.7.2"
+# hk's check and fix hooks run arbitre, which runs shellcheck over every `run:` script. Renovate
+# does not know mise's `arbitre` shorthand, so the backend is spelled out.
+"github:jdx/arbitre" = "3.1.0"
 go = "1.27.5"
 # Global rather than scoped to `bootstrap`, even though that is its only caller:
 # `hk install --mise` writes a pre-commit hook that invokes hk through a mise shim,
 # and a shim needs a version resolvable from anywhere in the repo.
-hk = "2.17.0"
+hk = "2.18.0"
 lua-language-server = "3.19.4"
 # Neovim embeds LuaJIT, so the SDK, the plugin, and their rocks trees are all Lua 5.1. LuaJIT itself
 # publishes no git tags, which leaves its mise plugin unable to list versions, so install the 5.1
@@ -153,12 +155,12 @@ usage = 'arg "<version>" help="The version to release, x.y.z"'
 run = 'scripts/release.sh "${usage_version}"'
 
 [tasks."actions:fix"]
-description = "Apply jactionlint's safe fixes to GitHub Actions workflows"
-run = "hk fix --all --step jactionlint"
+description = "Apply arbitre's safe fixes to GitHub Actions workflows"
+run = "hk fix --all --step arbitre"
 
 [tasks."actions:lint"]
 description = "Validate GitHub Actions workflows"
-run = "hk check --all --step jactionlint"
+run = "hk check --all --step arbitre"
 
 # Renovate's tasks run under MISE_ENV=renovate, whose mise.renovate.toml overlays Renovate and the
 # Node it supports, so its install stays out of every bootstrap and mise both installs and runs it
