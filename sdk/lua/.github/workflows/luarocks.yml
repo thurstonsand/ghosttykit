@@ -13,19 +13,26 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # The publisher's outer Lux command builds luv before it reads extra_lux_args.
+      - name: Configure Lux build variables
+        run: |
+          mkdir -p "$RUNNER_TEMP/lux-config/lux"
+          cat > "$RUNNER_TEMP/lux-config/lux/config.toml" <<'EOF'
+          [variables]
+          WITH_SHARED_LIBUV = "OFF"
+          LDFLAGS = ""
+          LUALIB = ""
+          EOF
+
       - name: Publish to LuaRocks
         uses: lumen-oss/luarocks-tag-release@76259a47c0daced6bce0d432ef6874fe33a1c930 # v9.21.0
         env:
           LUX_API_KEY: ${{ secrets.LUAROCKS_API_KEY }}
+          XDG_CONFIG_HOME: ${{ runner.temp }}/lux-config
         with:
           name: ghosttykit
           summary: Lua SDK for GhosttyKit daemon clients
           license: MIT
-          # Lux requires values for variables that LuaRocks leaves unset in luv's rockspec.
-          extra_lux_args: |
-            --variables WITH_SHARED_LIBUV=OFF
-            --variables LDFLAGS=
-            --variables LUALIB=
           dependencies: |
             luv >= 1.51.0
             dkjson >= 2.8
