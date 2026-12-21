@@ -39,6 +39,8 @@ The `Release` workflow splits monorepo subdirectories into standalone repositori
 
 Every push to `main` force-pushes each mirror repo's `main` branch and force-updates its `nightly` tag. Pushes of `v*` tags push matching stable mirror tags without force so an already-published stable package version cannot be replaced.
 
+The Lua SDK mirror publishes to LuaRocks on stable tags. Its publisher uses Lux to generate the rockspec, install it locally, upload it, and install the uploaded version. Lux receives the existing `LUAROCKS_API_KEY` secret as `LUX_API_KEY`.
+
 The Neovim plugin does not publish separate binary nightly artifacts. Pair the Homebrew `ghosttykit-nightly` formula with the `ghosttykit.nvim` mirror's `main` branch.
 
 Local development and dogfooding can track mirror `main` instead.
