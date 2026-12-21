@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.8.3] - 2026-12-21
+
 ### Fixed
 
 - Pi paste's `/paste` says it needs Pi's terminal UI when Pi runs without one, such as `pi --mode rpc` under T3 Code, instead of fetching the clipboard and dropping it. Paste with that client instead.
