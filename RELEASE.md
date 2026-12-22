@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Pi paste inserts one plain file path per line. Pi 1.11 and later treat a leading `@` as part of the filename, so they could not read the old `@`-prefixed paths.
+
 ## [0.8.3] - 2026-12-21
 
 ### Fixed

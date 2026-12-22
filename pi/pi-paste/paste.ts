@@ -10,7 +10,7 @@ export async function receivePaste(outputDir: string): Promise<{
     files: async (paste) => {
       const files = await paste.save(outputDir);
       return {
-        editorText: files.map((file) => `@${file.path}`).join(" "),
+        editorText: files.map((file) => file.path).join("\n"),
         notification: fileNotification(files),
       };
     },
