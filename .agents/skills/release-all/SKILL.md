@@ -67,27 +67,7 @@ Ask the user to confirm the target version unless they already specified it.
 
 ## 2. Prepare release notes
 
-Review the entries under `## [Unreleased]` in `RELEASE.md` against the changes since the latest tag, and fill in what is missing:
-
-```md
-## [Unreleased]
-
-Short release summary.
-
-### Added
-
-- User-facing change.
-
-### Changed
-
-- Packaging or install change.
-
-### Fixed
-
-- User-facing fix.
-```
-
-Omit empty sections. Do not list every internal refactor. If the user edits the notes, preserve their wording. Leave the heading as `## [Unreleased]`; the release task dates it.
+Review the entries under `## [Unreleased]` in `RELEASE.md` against the changes since the latest tag, and fill in what is missing. If the user edits the notes, preserve their wording. Leave the heading as `## [Unreleased]`; the release task dates it.
 
 If release mechanics changed, update `docs/release.md` too.
 
