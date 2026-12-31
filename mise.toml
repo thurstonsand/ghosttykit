@@ -40,12 +40,12 @@ luassert_luacats_rev = "d3528bb679302cbfdedefabb37064515ab95f7b9"
 [tools]
 # hk's check and fix hooks run arbitre, which runs shellcheck over every `run:` script. Renovate
 # does not know mise's `arbitre` shorthand, so the backend is spelled out.
-"github:jdx/arbitre" = "3.1.0"
+"github:jdx/arbitre" = "v3.2.0"
 go = "1.27.5"
 # Global rather than scoped to `bootstrap`, even though that is its only caller:
 # `hk install --mise` writes a pre-commit hook that invokes hk through a mise shim,
 # and a shim needs a version resolvable from anywhere in the repo.
-hk = "2.18.0"
+hk = "2.19.0"
 lua-language-server = "3.19.4"
 # Neovim embeds LuaJIT, so the SDK, the plugin, and their rocks trees are all Lua 5.1. LuaJIT itself
 # publishes no git tags, which leaves its mise plugin unable to list versions, so install the 5.1
