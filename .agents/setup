@@ -60,7 +60,8 @@ install_tools() {
   # Every component config has to be trusted, not just the root: tasks address as
   # //sdk/go:test and mise reads the config that owns them.
   mise trust --all
-  mise install --yes --jobs 8 --include-task-tools
+  # Orbs share IP addresses, so GitHub's anonymous rate limit is often already spent.
+  GITHUB_TOKEN="$(gh auth token)" mise install --yes --jobs 8 --include-task-tools
 }
 
 install_dependencies() {
