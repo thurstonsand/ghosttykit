@@ -12,7 +12,6 @@ Use this skill when preparing or publishing a GhosttyKit release.
 - Release from `main` with `mise run release X.Y.Z`. It refuses unless `main` is clean, level with `origin/main`, and green in CI, then dates the `## [Unreleased]` notes, writes the version into both npm packages, commits `chore(release): X.Y.Z` (its hook skips the Swift daemon's check off macOS), creates the annotated `vX.Y.Z` tag from that section, and pushes `main` and the tag together.
 - Assume the release starts from a stable committed state. Do not repeat verification the user already performed.
 - Do not run the release task until the user explicitly approves stable publishing.
-- Use `RELEASE.md` for human release notes: `## [Unreleased]`, then `## [X.Y.Z] - YYYY-MM-DD` sections, newest first.
 - The package versions on `main` are the current release. Nightlies compute their own versions from it.
 - Stable releases are `vX.Y.Z` tags.
 - Stable package tags are immutable. Never force-push a stable release tag or stable mirror tag.
@@ -45,7 +44,7 @@ git tag --list 'v*' --sort=-version:refname | head -10
 gh run list --branch main --limit 10
 ```
 
-If the working tree has unrelated changes, leave them alone. If release-relevant changes are uncommitted, ask whether they belong in the release before proceeding.
+The release task needs a clean tree, so ask the user what to do with any uncommitted changes.
 
 Inspect changes since the latest stable tag:
 
@@ -65,9 +64,9 @@ Summarize:
 
 Ask the user to confirm the target version unless they already specified it.
 
-## 2. Prepare release notes
+## 2. Write the release notes
 
-Review the entries under `## [Unreleased]` in `RELEASE.md` against the changes since the latest tag, and fill in what is missing. If the user edits the notes, preserve their wording. Leave the heading as `## [Unreleased]`; the release task dates it.
+Write them under `## [Unreleased]` in `RELEASE.md`, and leave that heading for the release task to date.
 
 If release mechanics changed, update `docs/release.md` too.
 
