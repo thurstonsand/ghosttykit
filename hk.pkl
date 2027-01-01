@@ -5,7 +5,8 @@ hooks {
     ["pre-commit"] {
         steps {
             ["check"] {
-                check = "mise run check"
+                // The daemon's check needs swift and codesign. CI runs it on macOS.
+                check = "[ \"$(uname)\" = Darwin ] || export MISE_TASK_SKIP=//daemon/ghosttykitd:check; mise run check"
                 exclusive = true
             }
         }
